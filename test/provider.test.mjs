@@ -110,6 +110,28 @@ test("the charge is in the provider metadata, without and with streaming, and ab
   assert.equal((await streamText({ model: provider(MODEL), prompt: "hi" }).providerMetadata)?.scrokroad?.chargedUsd, undefined);
 });
 
+test("with tools each call to the model is a step with its own charge; the README's sum adds them all", async () => {
+  const charged = ["0.000100", "0.000023"];
+  const answers = [
+    completion({ content: null, tool_calls: [{ id: "call_1", type: "function", function: { name: "now", arguments: "{}" } }] }, "tool_calls"),
+    completion({ content: "noon" }),
+  ];
+  server.reply((_, call) => ({ json: { ...answers[call - 1].json, scrokroad: { charged_usd: charged[call - 1] } } }));
+  const result = await generateText({
+    model: provider(MODEL),
+    prompt: "time?",
+    stopWhen: isStepCount(2),
+    tools: { now: tool({ inputSchema: z.object({}), execute: async () => "12:00" }) },
+  });
+  assert.equal(result.text, "noon");
+  const finalStep = result.steps.at(-1);
+  assert.equal(finalStep.providerMetadata.scrokroad.chargedUsd, "0.000023");
+  const total = result.steps.reduce((sum, step) => sum + Number(step.providerMetadata?.scrokroad?.chargedUsd ?? 0), 0);
+  assert.equal(total.toFixed(6), "0.000123");
+  assert.equal(result.providerMetadata.scrokroad.chargedUsd, "0.000023", "the result itself carries only the last step's charge");
+  assert.equal(result.usage.inputTokens, 2000, "while usage adds every step");
+});
+
 test("reasoning: off, a level, the provider option, and nothing sent by default", async () => {
   const sent = async (options) => {
     await generateText({ model: provider(MODEL), prompt: "hi", ...options });

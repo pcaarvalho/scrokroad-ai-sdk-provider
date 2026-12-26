@@ -58,6 +58,13 @@ usage.outputTokenDetails.reasoningTokens;
 providerMetadata?.scrokroad?.chargedUsd; // what this request cost, for example "0.000123"
 ```
 
+With tools, one `generateText` can call the model several times, and each call is charged. `usage` adds all of them, but `providerMetadata` belongs to the last one. For the total, add the steps:
+
+```ts
+const { steps } = await generateText({ /* ... */ });
+const totalUsd = steps.reduce((sum, step) => sum + Number(step.providerMetadata?.scrokroad?.chargedUsd ?? 0), 0);
+```
+
 ## Errors
 
 A stream that fails halfway ends with `finishReason: "error"` and calls `onError`. The text you already received stays.

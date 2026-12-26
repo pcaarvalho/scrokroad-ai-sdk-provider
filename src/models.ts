@@ -14,5 +14,6 @@ export type ScrokroadModelId =
   | "kimi-k3.1-pro-turbo"
   | "kimi-k3.1-pro-uncensored"
   | "minimax-m3.1-flash"
+  | "qwen4-35b-uncensored"
   | "waypoint-1.0"
   | (string & {});
