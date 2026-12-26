@@ -36,10 +36,10 @@
     "zod": "^4.6.7"
   },
   "engines": { "node": ">=22" },
-  "homepage": "https://scrokroad.com/docs",
+  "homepage": "https://scrokroad.com/docs/integrations/ai-sdk",
   "repository": { "type": "git", "url": "git+https://github.com/pcaarvalho/scrokroad-ai-sdk-provider.git" },
   "bugs": { "url": "https://github.com/pcaarvalho/scrokroad-ai-sdk-provider/issues" },
   "author": { "name": "Scrokroad", "email": "hello@scrokroad.com" },
-  "keywords": ["ai", "ai-sdk", "ai-sdk-provider", "vercel-ai", "scrokroad", "llm", "open-weight"],
+  "keywords": ["ai", "ai-sdk", "ai-sdk-provider", "vercel-ai", "scrokroad", "llm", "open-weight", "uncensored"],
   "publishConfig": { "access": "public" }
 }
