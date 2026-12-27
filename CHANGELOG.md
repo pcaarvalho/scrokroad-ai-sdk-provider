@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
-README: the first example runs as written and prints the answer.
+Documentation only. The first example of the README runs as written and prints the answer, and the package links to the AI SDK guide.
 
 ## 0.1.0
 

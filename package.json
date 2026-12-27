@@ -1,6 +1,6 @@
 {
   "name": "@scrokroad/ai-sdk-provider",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scrokroad provider for the AI SDK: open-weight models, including uncensored variants, on prepaid credits",
   "license": "MIT",
   "type": "module",
