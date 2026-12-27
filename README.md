@@ -12,11 +12,13 @@ npm install @scrokroad/ai-sdk-provider ai
 
 1. Create a key under [API keys](https://scrokroad.com/dashboard/keys?utm_source=ai-sdk&utm_medium=package&utm_campaign=ai-sdk-provider&utm_content=setup).
 2. Add credit, from $5, under **Billing**. A call without credit returns `402`.
-3. Set the key as `SCROKROAD_API_KEY`.
+3. Set the key as `SCROKROAD_API_KEY`, as in the command below.
 
 ## Use
 
-```ts
+Save this as `first.mjs`:
+
+```js
 import { scrokroad } from "@scrokroad/ai-sdk-provider";
 import { generateText } from "ai";
 
@@ -24,7 +26,15 @@ const { text } = await generateText({
   model: scrokroad("deepseek-v4.1-flash-1214"),
   prompt: "Explain what a race condition is in two sentences.",
 });
+
+console.log(text);
 ```
+
+```bash
+SCROKROAD_API_KEY="PASTE_YOUR_KEY_HERE" node first.mjs
+```
+
+In PowerShell, run `$env:SCROKROAD_API_KEY="PASTE_YOUR_KEY_HERE"` first, then `node first.mjs`.
 
 [`examples/basic.ts`](examples/basic.ts) streams an answer and prints its tokens and its cost.
 
